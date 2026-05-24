@@ -38,7 +38,7 @@ class PaymentNotificationParserTest {
     }
 
     @Test
-    fun ignoresIndonesianMyBcaOutgoingTransferNotification() {
+    fun parsesIndonesianMyBcaOutgoingTransferNotification() {
         val decision = PaymentNotificationParser.parse(
             packageName = "com.bca.mybca.omni.android",
             title = "Catatan Finansial",
@@ -48,12 +48,13 @@ class PaymentNotificationParserTest {
         )
 
         assertEquals("bca", decision.bankCode)
-        assertNull(decision.parsedAmount)
-        assertEquals("outgoing_transaction", decision.ignoredReason)
+        assertEquals(966542L, decision.parsedAmount)
+        assertEquals(0.99, decision.confidence, 0.0)
+        assertNull(decision.ignoredReason)
     }
 
     @Test
-    fun ignoresIndonesianMyBcaOutgoingAdminFeeNotification() {
+    fun parsesIndonesianMyBcaOutgoingAdminFeeNotification() {
         val decision = PaymentNotificationParser.parse(
             packageName = "com.bca.mybca.omni.android",
             title = "Catatan Finansial",
@@ -63,8 +64,9 @@ class PaymentNotificationParserTest {
         )
 
         assertEquals("bca", decision.bankCode)
-        assertNull(decision.parsedAmount)
-        assertEquals("outgoing_transaction", decision.ignoredReason)
+        assertEquals(6500L, decision.parsedAmount)
+        assertEquals(0.99, decision.confidence, 0.0)
+        assertNull(decision.ignoredReason)
     }
 
     @Test

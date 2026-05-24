@@ -39,15 +39,6 @@ object PaymentNotificationParser {
             )
         }
 
-        if (isKnownOutgoing(packageName, title, text, bigText, subText)) {
-            return PaymentParseDecision(
-                bankCode = packageName.toBankCode(),
-                parsedAmount = null,
-                confidence = 0.0,
-                ignoredReason = "outgoing_transaction",
-            )
-        }
-
         val templateResult = parseKnownTemplate(
             packageName = packageName,
             title = title,
@@ -88,23 +79,6 @@ object PaymentNotificationParser {
                 subText = subText,
             )
             else -> null
-        }
-
-    private fun isKnownOutgoing(
-        packageName: String,
-        title: String,
-        text: String,
-        bigText: String,
-        subText: String,
-    ): Boolean =
-        when (packageName) {
-            "com.bca.mybca.omni.android" -> MyBcaNotificationTemplates.isOutgoing(
-                title = title,
-                text = text,
-                bigText = bigText,
-                subText = subText,
-            )
-            else -> false
         }
 
     private fun String.toBankCode(): String =
